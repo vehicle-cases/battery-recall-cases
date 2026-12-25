@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>高圧バッテリー リコール事例</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f7f8fa;--surface:#ffffff;--text:#232d3c;--dim:#5b6779;--border:#e1e7f0;
+  --accent:#172b4d;--link:#006978;--radius:12px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111418;--surface:#1b1f26;--text:#e8ecf2;--dim:#9aa6b8;--border:#2a3038;
+  --accent:#8fb4e8;--link:#4fd1c5;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+select{min-height:44px}
+a{color:var(--link)}
+main{margin:0 auto;max-width:1400px;padding:0 16px 32px;min-width:0}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding:16px 0}
+header h1{margin:0;font-size:22px;line-height:32px;font-weight:700}
+header p{margin:0;font-size:14px;color:var(--dim)}
+.intro{margin:0;padding-bottom:16px;font-size:15px;line-height:24px;color:var(--dim)}
+.layout{display:grid;gap:24px;min-width:0}
+.left{min-width:0}
+.filters{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:16px}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.filter-grid label{display:block;min-width:0}
+.filter-grid label span{display:block;margin-bottom:4px;font-size:14px;font-weight:700;line-height:1.4}
+.filter-grid select{width:100%;min-width:0;height:44px;border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);padding:0 8px;font-size:15px}
+.filter-meta{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border-top:1px solid var(--border);padding-top:12px}
+.filter-meta .count{margin:0;font-size:14px;color:var(--dim)}
+#clearBtn{border:1px solid var(--border);border-radius:8px;background:var(--surface);
+  padding:0 16px;font-size:14px;font-weight:500}
+#clearBtn:disabled{opacity:.4;cursor:default}
+.list{margin:16px 0 0;padding:0;list-style:none;border:1px solid var(--border);
+  border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.list li+li{border-top:1px solid var(--border)}
+.case-btn{display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px 16px;overflow-wrap:anywhere}
+.case-btn.active{background:var(--bg)}
+.case-btn .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.case-btn .t{font-size:15px;font-weight:700;line-height:24px}
+.case-btn .d{flex-shrink:0;font-size:14px;color:var(--dim)}
+.case-btn .m{display:block;margin-top:4px;font-size:14px;line-height:20px;color:var(--dim)}
+.list .empty{padding:24px 16px;font-size:15px;line-height:24px}
+.detail{min-width:0;scroll-margin-top:16px;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--surface)}
+.detail .empty{margin:0;padding:24px;font-size:15px;line-height:24px}
+article{padding:20px}
+.kicker{margin:0;font-size:14px;font-weight:700;color:var(--link)}
+article h2{margin:4px 0 0;font-size:24px;line-height:36px;font-weight:700;overflow-wrap:anywhere}
+.bigfacts{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 40px}
+.bigfacts .lab{margin:0;font-size:14px;color:var(--dim)}
+.bigfacts .val{margin:0;font-size:32px;font-weight:700;line-height:40px}
+.bigfacts .val .unit{margin-left:4px;font-size:17px}
+.bigfacts .note{margin:0;font-size:14px;line-height:20px;color:var(--dim);overflow-wrap:anywhere}
+.gallery{margin-top:20px}
+.gallery h3,.sec h3,.sources h3{margin:0;font-size:17px;font-weight:700;line-height:28px}
+figure{margin:8px 0 0}
+.imgbox{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);
+  border-radius:var(--radius);background:#ffffff;padding:8px}
+.imgbox img{display:block;width:100%;max-height:560px;object-fit:contain}
+figcaption{margin-top:8px;font-size:14px;line-height:24px;color:var(--dim);overflow-wrap:anywhere}
+figcaption .kind{font-weight:700;color:var(--text)}
+figcaption a{text-underline-offset:3px}
+.nofig{margin:8px 0 0;font-size:15px;line-height:24px}
+.thumbs{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.thumbs button{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:8px;
+  background:var(--surface);padding:4px 8px;font-size:14px}
+.thumbs button.active{border-color:var(--accent);font-weight:700;box-shadow:inset 0 0 0 1px var(--accent)}
+.thumbs img{display:block;height:40px;width:56px;object-fit:contain}
+.fig-notes{margin:8px 0 0;padding:0;list-style:none}
+.fig-notes li{margin:4px 0;font-size:14px;line-height:24px;color:var(--dim)}
+.facts{margin:20px 0 0;border-top:1px solid var(--border)}
+.facts .frow{display:grid;grid-template-columns:128px 1fr;gap:12px;border-bottom:1px solid var(--border);padding:10px 0}
+.facts .frow:last-child{border-bottom:0}
+.facts dt{font-size:14px;font-weight:700;line-height:24px;color:var(--dim)}
+.facts dd{margin:0;font-size:15px;line-height:24px;overflow-wrap:anywhere}
+.sec{margin-top:24px}
+.sec p{margin:4px 0 0;font-size:15px;line-height:28px;overflow-wrap:anywhere}
+.sources{margin-top:32px;border-top:1px solid var(--border);padding-top:16px}
+.sources ul{margin:8px 0 0;padding:0;list-style:none}
+.sources li{margin:8px 0}
+.sources a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;font-size:15px;
+  line-height:24px;text-underline-offset:3px;overflow-wrap:anywhere}
+@media (min-width:1024px){
+  main{padding-left:24px;padding-right:24px}
+  .layout{grid-template-columns:340px minmax(0,1fr);align-items:start}
+  .detail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
+  article{padding:24px}
+}
+@media (max-width:480px){
+  .facts .frow{grid-template-columns:104px 1fr}
+  .bigfacts .val{font-size:28px;line-height:36px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>高圧バッテリー リコール事例</h1>
+    <p>更新日 2026/12/25（金）</p>
+  </header>
+  <p class="intro">公式発表・当局資料のみを整理したサンプル22件（直近10年、全駆動方式、サービスキャンペーン・充電／BMS／ICCU等の関連部品、火災以外のリスクも含む）。公式に公表されていない項目は「未公表」と記す。</p>
+  <div class="layout">
+    <section class="left" aria-label="事例リスト">
+      <div class="filters">
+        <div class="filter-grid">
+          <label><span>国</span><select id="filter-country" aria-label="国で絞り込む"></select></label>
+          <label><span>ブランド</span><select id="filter-brand" aria-label="ブランドで絞り込む"></select></label>
+          <label><span>駆動方式</span><select id="filter-drivetrain" aria-label="駆動方式で絞り込む"></select></label>
+          <label><span>措置の種類</span><select id="filter-remedy" aria-label="措置の種類で絞り込む"></select></label>
+        </div>
+        <div class="filter-meta">
+          <p class="count" id="countLabel" role="status"></p>
+          <button type="button" id="clearBtn">フィルタをクリア</button>
+        </div>
+      </div>
+      <ul class="list" id="listWrap"></ul>
+    </section>
+    <section class="detail" id="detail" aria-label="事例詳細"></section>
+  </div>
+</main>
+<script src="assets/images-01.js"></script>
+<script src="assets/images-02.js"></script>
+<script src="assets/images-03.js"></script>
+<script src="assets/images-04.js"></script>
+<script src="assets/images-05.js"></script>
+<script src="assets/images-06.js"></script>
+<script src="assets/images-07.js"></script>
+<script>
+"use strict";
+var CASES = [{"slug":"kia-niro-ev-2026-eu","filedDate":"2026-07-29","country":"欧州","authority":"EU Safety Gate（警告番号SR/02118/26）／英国当局リコール情報","category":"リコール","brand":"Kia","model":"Niro EV（e-Niro）","modelYears":"2020年型（英国当局ページの対象年）","productionPeriod":"未公表（当局ページに記載なし）","units":1192,"unitsNote":"英国対象台数（英国当局ページの記載値）","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"未公表","cellFormat":"未公表","defect":"バッテリーマネジメントシステム（BMS）の診断ロジックの検知能力が不足しており、電池セル間のマイクロショートが見逃される場合がある。","risk":"未検知のマイクロショートによりセルが過熱し、駐車中または充電中に火災のリスクがあると当局情報に記載されている。","remedyTags":["ソフトウェア更新","点検","電池交換"],"remedyDetail":"BMSソフトウェアを更新して電池診断性能を高める。診断コードが記録された場合は、販売店が故障部品またはバッテリーパック全体を交換する。","remedyStatus":"Kia販売店への連絡が案内され、修理費用はかからないと当局ページに記載されている。","fireRelation":"当局情報は火災リスクに言及（発生件数の記載は出典にない）。","sourceName":"英国政府 Check vehicle recalls KIA NIRO DE EV 2020","sourceUrl":"https://www.check-vehicle-recalls.service.gov.uk/recall-type/vehicle/make/KIA/model/NIRO%20DE%20EV/year/2020/recalls","source2Name":null,"source2Url":null},{"slug":"volvo-ex30-2026-us","filedDate":"2026-05-06","country":"米国","authority":"NHTSA（キャンペーン26V103）","category":"リコール","brand":"Volvo","model":"EX30","modelYears":"2025年型","productionPeriod":"2024年4月8日〜2025年4月3日","units":161,"unitsNote":"米国対象台数（対象見直し後の報告書値）","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"Shandong Geely Sunwoda Power Battery（公式報告書に記載）","cellFormat":"未公表","defect":"製造工程の逸脱によりリチウム析出（plating）の成長が生じ、セル内部短絡につながる可能性がある。高電圧バッテリーセルの過熱とバッテリー内火災のおそれがある。","risk":"発煙、過熱、火災のリスクがあると公式報告書に記載されている。","remedyTags":["点検","モジュール交換"],"remedyDetail":"点検のうえ、影響を受ける可能性のあるバッテリーモジュールを交換する。暫定措置として充電上限70%が案内された。","remedyStatus":"2025年12月26日に安全通知リコールを決定し、2026年2月18日にモジュール交換のField Service Actionを決定。報告書提出は2026年5月6日。","fireRelation":"公式報告書は米国外での過熱報告に言及（米国での保証請求等の報告はないと記載）。","sourceName":"NHTSA Part 573 Safety Recall Report 26V103","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V103-1451.pdf","source2Name":null,"source2Url":null},{"slug":"nissan-leaf-2026-jp","filedDate":"2026-03-26","country":"日本","authority":"国土交通省（届出番号5800）","category":"リコール","brand":"日産","model":"リーフ（ZAA-ZE2）","modelYears":"未公表（型式ZAA-ZE2）","productionPeriod":"2025年12月1日〜2026年3月7日","units":171,"unitsNote":"日本国内対象台数","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"未公表","cellFormat":"未公表","defect":"高電圧バッテリパック内のモジュールにおいて、セルに使用される電極板の製造工程が不適切なため、工程内で発生した電極板の破片が付着したものがある。充電の繰り返しによりモジュール内部で短絡が発生し、バッテリ異常の警告が表示される場合がある。","risk":"最悪の場合、バッテリが異常発熱し、火災に至るおそれがある。","remedyTags":["電池交換"],"remedyDetail":"バッテリパックまたはモジュールを良品に交換する。部品準備が整うまでの間は車両を預かり、準備が整いしだい部品を交換する。","remedyStatus":"リコール開始日は2026年3月27日（届出時点の公式発表）。","fireRelation":"公式発表は火災に至るおそれに言及（発生件数の記載は出典にない）。","sourceName":"日産自動車 リコール関連情報（リーフのリコールについて）","sourceUrl":"https://www.nissan.co.jp/RECALL/DATA/report5800.html","source2Name":null,"source2Url":null},{"slug":"byd-qin-plus-dmi-2025-cn","filedDate":"2025-11-28","country":"中国","authority":"国家市場監督管理総局（SAMR）への届出（召回编号S2025M0189I／S2025M0190I）","category":"リコール","brand":"BYD","model":"秦PLUS DM-i（Qin PLUS DM-i）","modelYears":"未公表（生産期間で特定）","productionPeriod":"2021年1月7日〜2023年9月23日（2批次）","units":88981,"unitsNote":"中国国内対象台数（52,890台＋36,091台）","drivetrainTags":["PHEV"],"batteryCapacity":"未公表","cellMaker":"未公表","cellFormat":"未公表","defect":"製造過程で動力電池パックの一貫性に問題があり、動力電池の出力が制限される場合がある。","risk":"極端な場合、純電（EV）モードで走行できなくなるおそれがあると当局発表に記載されている。","remedyTags":["ソフトウェア更新","電池交換"],"remedyDetail":"OTAで車載検知ソフトウェアを無償更新し、動力電池の異常を検知した場合は故障灯を点灯させ、入庫時に動力電池パックを無償交換する。","remedyStatus":"当局が欠陥調査を開始した状況下で実施されるリコールと発表されている。","fireRelation":"当局発表に発火・発煙への言及はない（出力制限・EV走行不能が主なリスク）。","sourceName":"国家市場監督管理総局 比亚迪汽车工业有限公司、比亚迪汽车有限公司召回部分秦PLUS DM-i汽车","sourceUrl":"https://www.samr.gov.cn/zw/zh/art/2025/art_94d5b59d5f4c4420baae386c463c9717.html","source2Name":null,"source2Url":null},{"slug":"li-mega-2025-cn","filedDate":"2025-10-31","country":"中国","authority":"国家市場監督管理総局（SAMR）への届出（召回编号S2025M0174V）","category":"リコール","brand":"理想（Li Auto）","model":"MEGA 2024款","modelYears":"2024款","productionPeriod":"2024年2月18日〜2024年12月27日","units":11411,"unitsNote":"中国国内対象台数","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"未公表","cellFormat":"未公表","defect":"対象ロットの冷却液の防腐性能が不足しており、特定条件下で冷却回路中の動力電池および前モーターコントローラの冷却アルミ板が腐食・漏洩する。故障灯点灯、動力制限、電源投入不能に至る場合がある。","risk":"極端な場合、動力電池の熱暴走（熱失控）を招くおそれがあると当局発表に記載されている。","remedyTags":["電池交換","部品交換"],"remedyDetail":"冷却液、動力電池、前モーターコントローラを無償で交換する。2025年11月7日から実施。","remedyStatus":"クラウド側の早期警戒プログラムで予兆を検知し、ユーザーへ連絡・救援手配を行うと発表されている。","fireRelation":"当局発表は熱暴走の可能性に言及（発生件数の記載は出典にない）。","sourceName":"国家市場監督管理総局 北京理想汽车有限公司召回部分理想MEGA 2024款电动汽车","sourceUrl":"https://www.samr.gov.cn/zw/zh/art/2025/art_60ee70be50b2453f8caa579feebb40eb.html","source2Name":null,"source2Url":null},{"slug":"jeep-4xe-2025-us","filedDate":"2025-10-30","country":"米国","authority":"NHTSA（キャンペーン25V741）","category":"リコール","brand":"Jeep","model":"Wrangler 4xe / Grand Cherokee 4xe","modelYears":"Wrangler 2020〜2025年型、Grand Cherokee 2022〜2026年型","productionPeriod":"未公表（出典のNHTSA書簡に記載なし）","units":320065,"unitsNote":"米国対象台数（Potential Number of Units Affected）","drivetrainTags":["PHEV"],"batteryCapacity":"未公表","cellMaker":"未公表","cellFormat":"未公表","defect":"高電圧バッテリーが内部で故障し、駐車中または走行中に車両火災に至る可能性がある（NHTSA書簡の不具合説明）。同一問題で以前にリコール24V720・23V787の対象となった車両も、新たな改善措置の実施が必要とされる。","risk":"車両火災により負傷のリスクが高まる。","remedyTags":["ソフトウェア更新","電池交換"],"remedyDetail":"届出時点のNHTSA書簡では、改善措置は開発中と記載され、措置完了までは屋外の建物から離れた場所に駐車し、充電しないよう案内された。所有者への暫定通知は2025年12月2日発送予定とされた。","remedyStatus":"届出時点（2025年10月30日報告）では改善措置は開発中。FCAの番号は68C。","fireRelation":"前回リコール（24V720）時のStellantis公式発表では、社内調査で13件の火災（いずれも駐車・電源オフ状態）を確認したとされている。","sourceName":"NHTSA リコール承認書簡 25V741（2025年11月3日）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2025/RCAK-25V741-3758.pdf","source2Name":"Stellantis 公式発表 PHEV Fire Risk Advisory（2024年9月30日、前回リコール時）","source2Url":"https://media.stellantisnorthamerica.com/newsrelease.do?id=26247&mid=&searchresult=true&searchTerms=2022"},{"slug":"byd-yuan-pro-2025-cn","filedDate":"2025-10-17","country":"中国","authority":"国家市場監督管理総局（SAMR）への届出（召回编号S2025M0166I）","category":"リコール","brand":"BYD","model":"元Pro（Yuan Pro）","modelYears":"未公表（生産期間で特定）","productionPeriod":"2021年2月6日〜2022年8月5日","units":71248,"unitsNote":"中国国内対象台数","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"未公表","cellFormat":"未公表","defect":"製造上の問題により、動力電池のシール材（密封垫）の取付が不十分な車両があり、密封性が低下する。長時間・高速で渉水すると動力電池へ浸水し、絶縁性能が低下する場合がある。","risk":"極端な場合、動力電池の出力が低下するおそれがあると当局発表に記載されている。","remedyTags":["その他"],"remedyDetail":"正規ディーラーが専用シーラントで動力電池ケースを補強し、防水機能を回復させる（無償）。","remedyStatus":"当局が欠陥調査を開始した状況下で実施されるリコールと発表されている。","fireRelation":"当局発表に発火・発煙への言及はない（出力低下が主なリスク）。","sourceName":"国家市場監督管理総局 比亚迪汽车工业有限公司召回部分唐、元Pro汽车","sourceUrl":"https://www.samr.gov.cn/zw/zh/art/2025/art_4346e26ed0704a69a5c0b14ab1854534.html","source2Name":null,"source2Url":null},{"slug":"ford-mach-e-2025-us","filedDate":"2025-06-27","country":"米国","authority":"NHTSA（キャンペーン25V441、23V-687の拡大）","category":"リコール","brand":"Ford","model":"Mustang Mach-E（Extended Range）","modelYears":"2021〜2022年型（本体）／拡大分は2022年型","productionPeriod":"本体は2020年5月27日〜2022年5月24日、拡大分は2022年5月25日〜27日","units":239,"unitsNote":"2025年拡大分（25V441）の米国対象台数。本体23V-687の台数は本出典に記載なし","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"未公表（対象部品はBussed Electrical Center）","cellFormat":"未公表","defect":"DC急速充電と全開加速の繰り返しにより高電圧バッテリーのメインコンタクタが過熱し、アーク放電や接点面の変形を招く。コンタクタが閉じられなくなる、または溶着して閉じたままになる場合がある。","risk":"走行中にコンタクタが適切に閉じられないと駆動力を失い、衝突のリスクが高まるおそれがある。","remedyTags":["部品交換"],"remedyDetail":"Bussed Electrical Center（高電圧バッテリージャンクションボックス）を改良品へ無償交換する。先行措置22S41ではソフトウェア更新が行われたが、損傷済みコンタクタには効果が低下し得ると報告書に記載されている。","remedyStatus":"Fordの番号は23S56。2023年の本体リコール23V-687の対象判定誤りを修正する拡大として2025年に追加された。","fireRelation":"公式報告書に発火・発煙への言及はない（駆動力喪失が主なリスク）。","sourceName":"NHTSA Part 573 Safety Recall Report 25V441","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V441-5547.pdf","source2Name":null,"source2Url":null},{"slug":"mercedes-eqb-2025-us","filedDate":"2025-01-24","country":"米国","authority":"NHTSA（キャンペーン25V050）","category":"リコール","brand":"Mercedes-Benz","model":"EQB 250 / 300 4MATIC / 350 4MATIC","modelYears":"2022〜2024年型","productionPeriod":"2021年12月13日〜2024年1月23日","units":12236,"unitsNote":"米国対象台数（対象拡大後の報告書値）","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"Farasis Energy（公式報告書に記載）","cellFormat":"未公表","defect":"サプライヤーの初期生産期間のばらつきと、充電インフラの電流リップルや電池への機械的損傷などの外的要因の組み合わせにより、一部の高電圧バッテリー（EB330）が高SOC時に十分な堅牢性を持たない場合がある。特定の根本原因は特定されていないと公式報告書に記載されている。","risk":"電池セルの内部短絡が発生し、火災のリスクにつながるおそれがある。","remedyTags":["ソフトウェア更新"],"remedyDetail":"正規ディーラーがバッテリーマネジメントシステム（BMS）ソフトウェアを更新する。措置実施までは充電上限80%とし、屋外駐車が案内された。","remedyStatus":"2025年1月24日にグローバルな安全リコールを決定し、同年9月26日に対象を拡大。報告書は2026年2月18日に改訂提出された。","fireRelation":"公式報告書は米国外での火災事例の報告と、2025年5月の追加の熱事象に言及（米国での保証請求等の報告はないと記載）。","sourceName":"NHTSA Part 573 Safety Recall Report 25V050","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V050-5763.pdf","source2Name":null,"source2Url":null},{"slug":"porsche-taycan-2024-us","filedDate":"2024-10-01","country":"米国","authority":"NHTSA（キャンペーン24V732）","category":"リコール","brand":"Porsche","model":"Taycan","modelYears":"2020〜2024年型","productionPeriod":"2019年10月21日〜2024年2月1日","units":27527,"unitsNote":"米国対象台数","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"LG Energy Solution Wrocław（モジュール供給元として公式報告書に記載）","cellFormat":"未公表","defect":"一部のTaycanの高電圧バッテリーで、バッテリーモジュール内部に短絡が発生する可能性がある。原因分析では、サプライヤーのモジュール製造上の問題が、まれに内部短絡のリスクを高める可能性が示唆されている。","risk":"短絡により熱事象が発生し、場合によっては火災に至るおそれがある。","remedyTags":["ソフトウェア更新","モジュール交換"],"remedyDetail":"最終措置として、バッテリーモジュールの異常を検知する車載診断ソフトウェアを導入する。導入前にモジュールを解析し、異常が検知された場合は該当モジュールを交換する。ARB6対象車には暫定措置として充電上限80%が案内される。","remedyStatus":"Porscheの番号はARB6 / ARB7。過去のリコール23V840・24V215・24V217の補足・拡大にあたる。","fireRelation":"公式報告書は熱事象・火災の可能性に言及（発生件数の記載は出典にない）。","sourceName":"NHTSA Part 573 Safety Recall Report 24V-732","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V732-8320.PDF","source2Name":null,"source2Url":null},{"slug":"hyundai-iccu-2024-us","filedDate":"2024-03-15","country":"米国","authority":"NHTSA（キャンペーン24V204）","category":"リコール","brand":"Hyundai / Genesis","model":"IONIQ 5 / IONIQ 6 / Genesis GV60・GV70 Electrified・G80 Electrified","modelYears":"IONIQ 5 2022〜2024年型、IONIQ 6・Genesis各車 2023〜2024年型","productionPeriod":"IONIQ 5は2021年10月4日〜2024年2月19日（他車種は出典参照）","units":99044,"unitsNote":"米国対象台数（Hyundai/Genesis分）","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"未公表（対象部品はICCU）","cellFormat":"未公表","defect":"統合充電制御ユニット（ICCU）が、過電流、高電圧バッテリー充電終了時の過電圧、熱負荷などの条件で内部部品が損傷し、ICCUヒューズが開く場合がある。ヒューズが開くと12V補機バッテリーを充電できなくなる。","risk":"警告表示後フェイルセーフモードで走行を続けると、最終的に駆動力を完全に失い、衝突のリスクが高まるおそれがある。ICCU故障検知後、駆動力は約22〜45分保持されると報告書に記載がある。","remedyTags":["ソフトウェア更新","部品交換"],"remedyDetail":"ICCUソフトウェアを更新し、必要に応じてICCUと関連ヒューズを交換する。ソフトウェアは過電流リスクの低減、充電終了時の電圧ピーク低減、電動ウォーターポンプ作動閾値の見直しを含む。","remedyStatus":"Hyundaiの番号は257 / 021G。NHTSAの予備評価PE23-011は本リコールにより終了した。","fireRelation":"公式報告書に発火・発煙への言及はない（駆動力喪失が主なリスク）。","sourceName":"NHTSA Part 573 Safety Recall Report 24V-204","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V204-3334.PDF","source2Name":null,"source2Url":null},{"slug":"audi-etron-2023-us","filedDate":"2023-12-22","country":"米国","authority":"NHTSA（キャンペーン23V-867）","category":"リコール","brand":"Audi","model":"e-tron quattro / e-tron Sportback quattro","modelYears":"2019〜2022年型（Sportbackは2020〜2022年型）","productionPeriod":"2019年1月3日〜2022年3月11日","units":26866,"unitsNote":"米国対象台数","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"LG Energy Solution（梧倉工場、公式報告書に記載）","cellFormat":"未公表","defect":"一部の高電圧バッテリーモジュール（E61V）に潜在的に重大な自己放電状態が存在し、熱過負荷につながる場合がある。根本原因は調査中であると公式報告書に明記されている。","risk":"高電圧バッテリーの過熱により、発煙または火災のリスクが高まるおそれがある。","remedyTags":["ソフトウェア更新","モジュール交換"],"remedyDetail":"最終措置として、モジュール性能変化を検知して警告する車載診断ソフトウェアを導入する。暫定措置として診断点検と必要に応じたモジュール交換が行われ、充電上限80%が案内された。","remedyStatus":"Audiの番号は93U9/93V2。診断ソフトウェアは2025年第1四半期に利用可能見込みと報告書に記載。","fireRelation":"公式報告書は車両下部のバッテリーから発煙・火災に至った事例に言及（件数の記載は出典にない）。","sourceName":"NHTSA Part 573 Safety Recall Report 23V-867","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V867-4123.PDF","source2Name":null,"source2Url":null},{"slug":"toyota-rav4phv-2023-jp","filedDate":"2023-07-12","country":"日本","authority":"国土交通省（届出番号5353）","category":"リコール","brand":"トヨタ / レクサス","model":"RAV4 PHV / NX450h+","modelYears":"RAV4 PHV 2020〜2022年、NX450h+ 2021〜2022年（製作年）","productionPeriod":"2020年4月28日〜2022年6月16日","units":7617,"unitsNote":"日本国内対象台数（RAV4 PHV 6,073台＋NX450h+ 1,544台）","drivetrainTags":["PHEV"],"batteryCapacity":"未公表","cellMaker":"未公表（対象部品はDC-DCコンバータ）","cellFormat":"未公表","defect":"電圧変換装置（DC-DCコンバータ）の電流整流モジュールにおいて、内部の部品構造が不適切なため、製造ばらつき等により使用過程でモジュールが故障した際、短絡回路が形成されることがある。","risk":"警告灯が点灯するとともに補機バッテリから電流が流れ続けて発熱し、最悪の場合、火災に至るおそれがある。","remedyTags":["部品交換"],"remedyDetail":"全車両、DC-DCコンバータを対策品に交換する。","remedyStatus":"2023年7月12日に国土交通省へ届出、翌13日から開始。","fireRelation":"届出資料の不具合件数は0件、事故の有無は無しと記載されている。","sourceName":"トヨタ自動車 RAV4 PHVのリコール（2023年7月12日届出）","sourceUrl":"https://toyota.jp/recall/2023/0712_1.html","source2Name":"国土交通省 リコール届出一覧表（届出番号5353）","source2Url":"https://www.mlit.go.jp/report/press/content/001619535.pdf"},{"slug":"jaguar-ipace-2023-us","filedDate":"2023-06-08","country":"米国","authority":"NHTSA（キャンペーン23V-369）","category":"リコール","brand":"Jaguar","model":"I-PACE","modelYears":"2019〜2024年型","productionPeriod":"2018年1月5日〜2023年6月1日","units":6422,"unitsNote":"米国対象台数","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"LG Energy Solution Wrocław（公式報告書に記載）","cellFormat":"未公表","defect":"高電圧トラクションバッテリー付近で発煙・火災として現れる熱過負荷が発生している。折れた負極タブの特性を持つモジュールが熱過負荷のリスクに寄与し得るが、他の条件も必要と考えられ、二次的原因は未特定で調査継続中と公式報告書に記載されている。","risk":"火災・発煙などの熱過負荷により、乗員や車外の人への負傷、物的損害のリスクが高まるおそれがある。","remedyTags":["ソフトウェア更新","モジュール交換"],"remedyDetail":"Battery Energy Control Module（BECM）ソフトウェアを更新し、リスク検知時は充電容量を75%に制限して警告する。販売店で診断し、必要に応じてモジュール／パックを交換する。更新後30日間は建物から離れた駐車と屋外充電が案内された。","remedyStatus":"Jaguar Land Roverの番号はH441。販売店通知は2023年6月8日、所有者通知は同年7月21日までと報告書に記載。","fireRelation":"公式報告書は熱過負荷（発煙・火災）の発生に言及（件数の記載は出典にない）。","sourceName":"NHTSA Part 573 Safety Recall Report 23V-369","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V369-7704.PDF","source2Name":null,"source2Url":null},{"slug":"byd-tang-dm-2022-cn","filedDate":"2022-07-29","country":"中国","authority":"国家市場監督管理総局（SAMR）への届出","category":"リコール","brand":"BYD","model":"唐DM（Tang DM）","modelYears":"未公表（生産期間で特定）","productionPeriod":"2021年4月5日〜2022年4月18日","units":52928,"unitsNote":"中国国内対象台数（2022年4月29日発表分の拡大リコール）","drivetrainTags":["PHEV"],"batteryCapacity":"未公表","cellMaker":"未公表","cellFormat":"未公表","defect":"一部の車両で動力電池パックのトレイに浸水のリスクがある。2022年4月の当初発表では、トレイ通気弁の取付面が平坦でないことが原因とされ、電気回路の故障を招く可能性が示された。","risk":"高電圧システムのアーク放電（拉弧）を招く可能性があり、安全上の懸念があると当局発表に記載されている。","remedyTags":["点検","電池交換"],"remedyDetail":"正規ディーラーが対象車両を点検し、電池パックに漏電がある場合、またはトレイ通気弁の取付面が平坦でない場合は、電池パックを無償で交換する。","remedyStatus":"2022年7月29日から実施。2022年4月29日発表のリコールの拡大にあたる。","fireRelation":"当局発表に発火事例の件数の記載はない（アーク放電のリスクに言及）。","sourceName":"国家市場監督管理総局 比亚迪汽车工业有限公司扩大召回部分唐DM电动汽车","sourceUrl":"https://www.samr.gov.cn/zw/zh/art/2023/art_f2d84f0ca1f24370981a9ebfeb11725a.html","source2Name":null,"source2Url":null},{"slug":"chevrolet-bolt-2021-us","filedDate":"2021-08-20","country":"米国","authority":"NHTSA（キャンペーン21V650）","category":"リコール","brand":"Chevrolet","model":"Bolt EV / Bolt EUV","modelYears":"2019年型の一部（従来未対象分）および2020〜2022年型","productionPeriod":"未公表（公式発表は年式で特定）","units":73018,"unitsNote":"拡大分の合計（2019年型9,335台＋2020〜2022年型63,683台、米国・カナダ等を含む公式発表値）","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"LG（公式発表に記載）","cellFormat":"未公表","defect":"供給されたバッテリーの同一セル内に、負極タブの破れとセパレーターの折れという2つの製造欠陥が同時に存在する場合があり、まれな状況でバッテリー火災のリスクが高まる。欠陥は韓国・梧倉工場以外のLG製造拠点のセルでも確認された。","risk":"満充電またはそれに近い状態で充電した場合に火災のリスクがある。","remedyTags":["モジュール交換","ソフトウェア更新"],"remedyDetail":"欠陥のあるバッテリーモジュールを新品モジュールに交換する。交換までの間、充電上限90%の設定などの暫定措置が案内された。交換後のバッテリーには8年/10万マイルの限定保証が付く。","remedyStatus":"GMが自主的に既存リコールを拡大したもの。追加費用は約10億ドルと発表された。","fireRelation":"公式発表はバッテリー火災のリスクに言及（発生件数の記載は出典にない）。","sourceName":"GM 公式発表 General Motors to Recall Additional Bolt EVs（2021年8月20日）","sourceUrl":"https://news.gm.com/home.detail.html/Pages/news/us/en/2021/aug/0820-bolt.html","source2Name":null,"source2Url":null},{"slug":"hyundai-kona-ev-2021-us","filedDate":"2021-03-01","country":"米国","authority":"NHTSA（キャンペーン21V127、Hyundai Recall 200）","category":"リコール","brand":"Hyundai","model":"Kona Electric / Ioniq Electric","modelYears":"Kona Electric 2019〜2020年型、Ioniq Electric 2020年型","productionPeriod":"Kona Electric 2018年8月28日〜2020年3月2日","units":4696,"unitsNote":"米国対象台数（Kona Electric約4,694台＋Ioniq Electric 2台）","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"LG Energy Solution（中国・南京工場、公式資料に記載）","cellFormat":"未公表","defect":"LG Energy Solution中国・南京工場で製造されたバッテリーセルで、負極タブが折れている場合がある。折れた負極タブでは、タブ上のリチウム析出物が正極に接触し、電気的短絡を招く可能性がある。","risk":"セル内部の電気的短絡により、駐車中・充電中・走行中の車両火災のリスクが高まる。","remedyTags":["点検","電池交換","ソフトウェア更新"],"remedyDetail":"バッテリーシステムアセンブリ（BSA）を点検し、必要に応じて交換する。あわせてBMSソフトウェアを更新する場合がある。措置完了までは建物から離れた屋外への駐車が案内された。","remedyStatus":"先行するRecall 196（ソフトウェア更新・点検）の完了車両も、本Recall 200の実施が必要と公式資料に記載されている。届出日はNHTSA資料の時期（2021年3月）として月までを記録。","fireRelation":"公式資料は火災リスクに言及（発生件数の記載は出典にない）。","sourceName":"NHTSA公開資料 HMA Recall 200 Dealer Best Practice（2021年9月10日版）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2021/RCMN-21V127-9103.pdf","source2Name":null,"source2Url":null},{"slug":"bmw-phev-2020-us","filedDate":"2020-09-30","country":"米国","authority":"NHTSA（キャンペーン20V-601）","category":"リコール","brand":"BMW / MINI","model":"X3 xDrive30e / X5 xDrive45e / 330e / 530e / 745Le / i8 / MINI Countryman SE 他","modelYears":"2020〜2021年型（車種により異なる）","productionPeriod":"2020年3月〜2020年9月（車種により異なる）","units":4509,"unitsNote":"米国対象台数","drivetrainTags":["PHEV"],"batteryCapacity":"未公表","cellMaker":"Samsung（公式報告書に記載）","cellFormat":"未公表","defect":"サプライヤーでの電池セル生産時に異物（debris）がセル内へ混入した可能性があり、仕様どおりに生産されていない高電圧バッテリーが搭載されている場合がある。短絡に至る可能性がある。","risk":"まれに短絡が熱事象につながり、負傷のリスクが高まるおそれがある。","remedyTags":["その他"],"remedyDetail":"届出時点の公式報告書では改善措置は開発中とされ、措置が可能になるまで充電しないこと、マニュアル／スポーツモードやシフトパドルを使用しないことが案内された。","remedyStatus":"2020年9月23日に自主的リコールを決定。報告書は措置開発中と記載。","fireRelation":"公式報告書の経緯に、2021年型X5の熱事象1件と追加の市場事例3件への言及がある。事故・負傷の報告はないと記載。","sourceName":"NHTSA Part 573 Safety Recall Report 20V-601","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2020/RCLRPT-20V601-2497.PDF","source2Name":null,"source2Url":null},{"slug":"ford-kuga-phev-2020-uk","filedDate":"2020-08-04","country":"英国・欧州","authority":"EU Safety Gate（警告番号A12/01090/20、通報国：英国）","category":"リコール","brand":"Ford","model":"Kuga PHEV","modelYears":"未公表（生産期間で特定）","productionPeriod":"2019年7月1日〜2020年7月31日","units":null,"unitsNote":"未公表（Safety Gate警告に対象台数の記載なし）","drivetrainTags":["PHEV"],"batteryCapacity":"未公表","cellMaker":"未公表","cellFormat":"未公表","defect":"Secondary On-Board Diagnostic Control Module A（SOBDM）またはそのコネクターの物理的損傷により、モジュールへ水が浸入し、電気的短絡を招く可能性がある。","risk":"SOBDMの短絡により1つ以上のバッテリーセルが過熱し、火災のリスクが高まるおそれがある。","remedyTags":["その他"],"remedyDetail":"製造者による措置として「エンドユーザーからのリコール（回収）」がSafety Gateに記載されている。措置の具体的内容は出典に記載がないため未公表とする。Fordの会社リコールコードは20S34。","remedyStatus":"措置の発効日は2020年7月1日と記載。複数欧州国でも措置が取られた。","fireRelation":"公式警告は火災リスクに言及（発生件数の記載は出典にない）。","sourceName":"EU Safety Gate 警告 A12/01090/20（2020年8月4日公表）","sourceUrl":"https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10001665","source2Name":null,"source2Url":null},{"slug":"nissan-leaf-pdm-2019-jp","filedDate":"2019-09-13","country":"日本","authority":"日産自動車 公式発表（サービスキャンペーン）","category":"サービスキャンペーン","brand":"日産","model":"リーフ（ZAA-ZE1）","modelYears":"未公表（型式ZAA-ZE1）","productionPeriod":"2019年1月30日〜2019年6月10日","units":null,"unitsNote":"未公表（公式ページに対象台数の記載なし）","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"未公表（対象部品はPDM）","cellFormat":"未公表","defect":"充電を制御するパワー・デリバリー・モジュール（PDM）において、基板素子の製造設備の管理が不適切なため、不純物の混入により素子が故障し、回路が断線することがある。","risk":"高電圧バッテリへの充電、または高電圧バッテリから12Vバッテリへの充電ができなくなり、警告灯点灯や警報の発生に至るおそれがある。","remedyTags":["部品交換"],"remedyDetail":"当該PDMを良品と交換する。対策部品と販売会社の準備が整いしだい順次案内するとされた。","remedyStatus":"正式リコールではなくサービスキャンペーンとして実施。","fireRelation":"公式発表に発火・発煙への言及はない（充電不能が主な不具合）。","sourceName":"日産自動車 リーフのサービスキャンペーンについて","sourceUrl":"https://www.nissan.co.jp/RECALL/DATA/190913s.html","source2Name":null,"source2Url":null},{"slug":"nio-es8-2019-cn","filedDate":"2019-06-27","country":"中国","authority":"国家市場監督管理総局（SAMR）への届出","category":"リコール","brand":"NIO（蔚来）","model":"ES8","modelYears":"未公表（電池パック生産期間で特定）","productionPeriod":"動力電池パック生産 2018年4月2日〜2018年10月19日","units":4803,"unitsNote":"中国国内対象台数","drivetrainTags":["BEV"],"batteryCapacity":"未公表","cellMaker":"未公表（対象モジュールはNEV-P50）","cellFormat":"未公表","defect":"動力電池パック搭載のNEV-P50モジュール内で電圧サンプリング配線の取り回しが不適切で、モジュール上蓋に圧迫されて配線被覆の絶縁材が摩耗する場合がある。","risk":"極端な場合、配線絶縁層が焼損し、電池パックの熱暴走と発火を招くおそれがあると当局発表に記載されている。","remedyTags":["電池交換"],"remedyDetail":"改良後の動力電池パックへ無償で交換する。2019年6月27日から実施。","remedyStatus":"当局が発火車両の現場調査等を行った影響を受け、生産者がリコール措置を決定したと発表されている。","fireRelation":"当局発表は発火車両への調査に言及（件数の記載は出典にない）。","sourceName":"国家市場監督管理総局 关于部分蔚来ES8电动汽车召回的通知","sourceUrl":"https://www.samr.gov.cn/zw/zh/art/2023/art_bc3cdaca9b65477a8faed0ccce21fb7c.html","source2Name":null,"source2Url":null},{"slug":"toyota-prius-2018-jp","filedDate":"2018-09-05","country":"日本","authority":"国土交通省への届出","category":"リコール","brand":"トヨタ","model":"プリウス / プリウスPHV / C-HR","modelYears":"未公表（製作期間で特定）","productionPeriod":"2015年10月26日〜2018年5月16日","units":553870,"unitsNote":"日本国内対象台数（3車種合計）","drivetrainTags":["HEV","PHEV"],"batteryCapacity":"未公表","cellMaker":"未公表（対象はエンジンルーム内の電気配線）","cellFormat":"未公表","defect":"エンジンルーム内の電気配線において、組付ばらつきの検討が不足していたため、保護カバーのない箇所で周辺部品と干渉しているものがある。走行時の振動により配線の被覆が損傷し、配線同士が短絡・発熱して焼損することがある。","risk":"最悪の場合、車両火災に至るおそれがある。","remedyTags":["点検","部品交換"],"remedyDetail":"全車両で当該配線を点検し、被覆に損傷がないものは保護材を追加する。被覆が損傷しているものは、保護材を追加した新品と交換する。","remedyStatus":"2018年9月5日に国土交通省へ届出。","fireRelation":"公式発表は車両火災に至るおそれに言及（発生件数の記載は出典にない）。","sourceName":"トヨタ自動車 プリウス、プリウスPHV、C-HRのリコール（2018年9月5日届出）","sourceUrl":"https://toyota.jp/recall/2018/0905.html","source2Name":null,"source2Url":null}];
+var IMGDATA = window.IMGDATA_PARTS.flat();
+var IMAGES = {"kia-niro-ev-2026-eu":[],"volvo-ex30-2026-us":[{"kind":"外観","src":0,"alt":"Volvo EX30 の外観","caption":"外観：Volvo Cars公式発表資料掲載のEX30","sourceName":"Volvo Cars 公式発表「Small yet mighty: say hello to the fully electric Volvo EX30」（2023年6月7日）","sourceUrl":"https://mb.cision.com/Main/23620/4194324/3561087.pdf"}],"nissan-leaf-2026-jp":[{"kind":"外観","src":1,"alt":"日産 新型リーフ（ZE2）の外観","caption":"外観：日産公式ニュースルーム掲載の新型リーフ","sourceName":"Nissan Ireland Newsroom「Introducing the all-new Nissan LEAF」","sourceUrl":"https://www.nissan.ie/experience-nissan/nissan-ireland-newsroom/introducing-the-all-new-nissan-leaf1.html"},{"kind":"改善箇所図","src":2,"alt":"日産リーフ リコール改善箇所の図（高電圧バッテリパックとモジュール）","caption":"改善箇所図：日産公式リコール情報の「改善箇所の図」そのまま","sourceName":"日産自動車 リコール関連情報 改善箇所の図（届出番号5800）","sourceUrl":"https://www.nissan.co.jp/RECALL/DATA/figure5800.html"}],"byd-qin-plus-dmi-2025-cn":[],"li-mega-2025-cn":[],"jeep-4xe-2025-us":[{"kind":"外観","src":3,"alt":"Jeep Wrangler 4xe の外観","caption":"外観：Stellantis公式プレス画像のJeep Wrangler 4xe（Grand Cherokee 4xeの公式外観は未掲載）","sourceName":"Stellantis Media 公式プレスキット","sourceUrl":"https://media.stellantisnorthamerica.com/newsrelease.do?id=22673&mid=52"},{"kind":"改善箇所図","src":4,"alt":"Jeep Wrangler 4xe 高電圧バッテリーとアースケーブル（Figure 23）","caption":"改善箇所図：FCA改善措置手順書 Figure 23 – HV Battery Fastener and Ground Cable そのまま","sourceName":"NHTSA公開 FCA Safety Recall 68C 改善措置手順書（25V-741）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2025/RCRIT-25V741-9777.pdf"},{"kind":"改善箇所図","src":5,"alt":"Jeep Grand Cherokee 4xe 高電圧バッテリー（Figure 42）","caption":"改善箇所図：FCA改善措置手順書 Figure 42 – HV Battery - Primary そのまま","sourceName":"NHTSA公開 FCA Safety Recall 68C 改善措置手順書（25V-741）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2025/RCRIT-25V741-9777.pdf"}],"byd-yuan-pro-2025-cn":[],"ford-mach-e-2025-us":[],"mercedes-eqb-2025-us":[],"porsche-taycan-2024-us":[{"kind":"外観","src":6,"alt":"Porsche Taycan の外観","caption":"外観：Porsche公式ニュースルーム掲載のTaycan","sourceName":"Porsche Newsroom Taycan","sourceUrl":"https://newsroom.porsche.com/en_US/model-range/taycan/taycan.html"}],"hyundai-iccu-2024-us":[{"kind":"外観","src":7,"alt":"Hyundai IONIQ 5 の外観","caption":"外観：Hyundai公式発表掲載のIONIQ 5（IONIQ 6・Genesis各車の公式外観は未掲載）","sourceName":"Hyundai Worldwide Newsroom IONIQ 5発表","sourceUrl":"https://www.hyundai.com/worldwide/en/newsroom/detail/0000000551"},{"kind":"対象部品図","src":8,"alt":"ICCU本体の取り外し図（Hyundai TSB）","caption":"対象部品図：Hyundai TSBのICCU本体（G）取り外し手順図そのまま","sourceName":"NHTSA公開 Hyundai TSB 24-01-023H（Recall 257）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V204-8922.pdf"},{"kind":"改善箇所図","src":9,"alt":"ICCU高電圧コネクターとカバーの点検箇所図（Hyundai TSB）","caption":"改善箇所図：Hyundai TSBのICCU高電圧コネクター（A）・カバー（B）手順図そのまま","sourceName":"NHTSA公開 Hyundai TSB 24-01-023H（Recall 257）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2024/RCRIT-24V204-8922.pdf"}],"audi-etron-2023-us":[],"toyota-rav4phv-2023-jp":[{"kind":"外観","src":10,"alt":"トヨタ RAV4 Prime（北米仕様2021年型）の外観","caption":"外観：Toyota公式プレスルーム掲載のRAV4 Prime（北米仕様2021年型、RAV4 PHVの北米名）","sourceName":"Toyota Pressroom 2021 RAV4 Prime","sourceUrl":"https://pressroom.toyota.com/vehicle/2021-toyota-rav4-prime/"},{"kind":"改善箇所図","src":11,"alt":"RAV4 PHV他 リコール改善箇所説明図（DC-DCコンバータ）","caption":"改善箇所図：国土交通省報道発表添付「改善箇所説明図」（届出番号5353）そのまま","sourceName":"国土交通省 リコールの届出について（トヨタ RAV4 PHV他）改善箇所説明図","sourceUrl":"https://www.mlit.go.jp/report/press/content/001619536.pdf"}],"jaguar-ipace-2023-us":[],"byd-tang-dm-2022-cn":[],"chevrolet-bolt-2021-us":[{"kind":"改善箇所図","src":12,"alt":"Bolt EV 高電圧バッテリーコネクター位置図（GM手順書）","caption":"改善箇所図：GM改善措置手順書の高電圧バッテリーコネクター位置図（4834281）そのまま","sourceName":"NHTSA公開 GM Product Safety Recall N212345941 手順書（21V-650）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2021/RCRIT-21V650-5577.pdf"},{"kind":"対象部品図","src":13,"alt":"Bolt EV 高電圧バッテリパックと吊り上げキット図（GM手順書）","caption":"対象部品図：GM改善措置手順書の高電圧バッテリパック吊り上げ図そのまま","sourceName":"NHTSA公開 GM Product Safety Recall N212345941 手順書（21V-650）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2021/RCRIT-21V650-5577.pdf"}],"hyundai-kona-ev-2021-us":[{"kind":"外観","src":14,"alt":"Hyundai Kona Electric の外観","caption":"外観：Hyundai公式プレスキット掲載のKona Electric","sourceName":"Hyundai News 公式発表（Kona Electricプレスキット画像）","sourceUrl":"https://www.hyundai.news/uk/articles/press-releases/hyundai-wins-2019-north-american-utility-vehicle-of-the-yeartm.html"},{"kind":"対象部品図","src":15,"alt":"Battery System Assembly（BSA）部品表写真（Hyundai Recall 200資料）","caption":"対象部品図：Hyundai公式資料の部品表に掲載されたBattery System Assembly（BSA）写真そのまま","sourceName":"NHTSA公開 HMA Recall 200 Dealer Best Practice（21V-127）","sourceUrl":"https://static.nhtsa.gov/odi/rcl/2021/RCMN-21V127-9103.pdf"}],"bmw-phev-2020-us":[{"kind":"外観","src":16,"alt":"BMW X3 xDrive30e の外観","caption":"外観：BMW Group公式ニュースルーム掲載のX3 xDrive30e（対象車種の一つ）","sourceName":"BMW Group Newsroom X3 xDrive30e発表","sourceUrl":"https://newsroom.bmwgroup.com/americas/en-ca/successful-sports-activity-vehicle-now-also-available-with-plug-in-hybrid-drive-the-new-bmw-x3-xdrive30e/"}],"ford-kuga-phev-2020-uk":[],"nissan-leaf-pdm-2019-jp":[{"kind":"外観","src":17,"alt":"日産 リーフ（ZE1）の外観","caption":"外観：日産公式発表掲載のリーフ（ZE1）","sourceName":"日産自動車 グローバルニュースルーム 新型リーフ発表","sourceUrl":"https://global.nissannews.com/ja-JP/releases/170906-01-j?source=nng&lang=ja-JP"}],"nio-es8-2019-cn":[],"toyota-prius-2018-jp":[{"kind":"外観","src":18,"alt":"トヨタ プリウス（北米仕様2016年型）の外観","caption":"外観：Toyota公式プレスルーム掲載のプリウス（北米仕様2016年型）","sourceName":"Toyota Pressroom 2016 Prius World Premiereアルバム","sourceUrl":"https://pressroom.toyota.com/album/2015-toyota-world-premiere-2016-toyota-prius/"},{"kind":"改善箇所図","src":19,"alt":"プリウス他 リコール改善箇所説明図（エンジンワイヤハーネス）","caption":"改善箇所図：国土交通省報道発表添付「改善箇所説明図」そのまま","sourceName":"国土交通省 リコールの届出について（トヨタ プリウス他）改善箇所説明図","sourceUrl":"https://www.mlit.go.jp/common/001252251.pdf"}]};
+var FIGURE_NOTES = {"kia-niro-ev-2026-eu":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"volvo-ex30-2026-us":["改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"nissan-leaf-2026-jp":["対象部品は改善箇所図に表示されている。"],"byd-qin-plus-dmi-2025-cn":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"li-mega-2025-cn":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"jeep-4xe-2025-us":["対象部品は改善箇所図に表示されている。"],"byd-yuan-pro-2025-cn":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"ford-mach-e-2025-us":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"mercedes-eqb-2025-us":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"porsche-taycan-2024-us":["改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"hyundai-iccu-2024-us":[],"audi-etron-2023-us":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"toyota-rav4phv-2023-jp":["対象部品は改善箇所図に表示されている。"],"jaguar-ipace-2023-us":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"byd-tang-dm-2022-cn":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"chevrolet-bolt-2021-us":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。"],"hyundai-kona-ev-2021-us":["改善箇所図：公式資料に不具合箇所を示す図の掲載を確認できなかったため「公式図なし」（対象部品の写真は上記）。"],"bmw-phev-2020-us":["改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"ford-kuga-phev-2020-uk":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"nissan-leaf-pdm-2019-jp":["改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"nio-es8-2019-cn":["外観：対象年式のメーカー公式画像を確認できなかったため掲載なし。","改善箇所図：公式資料に図の掲載を確認できなかったため「公式図なし」。","対象部品図：公式の部品図を確認できなかったため掲載なし。"],"toyota-prius-2018-jp":["対象部品は改善箇所図に表示されている。"]};
+var FILTER_KEYS = ["country", "brand", "drivetrain", "remedy"];
+var FIGURE_PRIORITY = ["改善箇所図", "対象部品図", "外観"];
+var state = { country: "", brand: "", drivetrain: "", remedy: "",
+  selectedSlug: null, imageSlug: null, imageIndex: 0 };
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+function valuesFor(c, key) {
+  if (key === "country") return [c.country];
+  if (key === "brand") return [c.brand];
+  if (key === "drivetrain") return c.drivetrainTags;
+  return c.remedyTags;
+}
+function formatDate(iso) {
+  var p = iso.split("-");
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  var weekday = ["日", "月", "火", "水", "木", "金", "土"][d.getUTCDay()];
+  return (+p[0]) + "/" + (+p[1]) + "/" + (+p[2]) + "（" + weekday + "）";
+}
+function fillSelect(key) {
+  var counts = {};
+  CASES.forEach(function (c) {
+    valuesFor(c, key).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+  });
+  var options = Object.keys(counts).map(function (v) {
+    return { value: v, count: counts[v] };
+  }).sort(function (a, b) {
+    return b.count - a.count || a.value.localeCompare(b.value, "ja");
+  });
+  var sel = document.getElementById("filter-" + key);
+  var all = el("option", null, "すべて");
+  all.value = "";
+  sel.appendChild(all);
+  options.forEach(function (opt) {
+    var o = el("option", null, opt.value + "（" + opt.count + "件）");
+    o.value = opt.value;
+    sel.appendChild(o);
+  });
+  sel.addEventListener("change", function (e) {
+    state[key] = e.target.value;
+    render();
+  });
+}
+function filteredCases() {
+  return CASES.filter(function (c) {
+    return FILTER_KEYS.every(function (key) {
+      return state[key] === "" || valuesFor(c, key).indexOf(state[key]) >= 0;
+    });
+  });
+}
+function defaultFigureIndex(slug) {
+  var figures = IMAGES[slug] || [];
+  for (var i = 0; i < FIGURE_PRIORITY.length; i++) {
+    for (var j = 0; j < figures.length; j++) {
+      if (figures[j].kind === FIGURE_PRIORITY[i]) return j;
+    }
+  }
+  return 0;
+}
+function renderList(list, selected) {
+  var wrap = document.getElementById("listWrap");
+  wrap.textContent = "";
+  document.getElementById("countLabel").textContent =
+    list.length + "件 / 全" + CASES.length + "件";
+  document.getElementById("clearBtn").disabled =
+    !FILTER_KEYS.some(function (key) { return state[key] !== ""; });
+  if (list.length === 0) {
+    wrap.appendChild(el("li", "empty",
+      "条件に合う事例は0件です。フィルタをクリアすると全" + CASES.length + "件に戻ります。"));
+    return;
+  }
+  list.forEach(function (c) {
+    var li = el("li");
+    var active = selected && c.slug === selected.slug;
+    var btn = el("button", "case-btn" + (active ? " active" : ""));
+    btn.type = "button";
+    if (active) btn.setAttribute("aria-current", "true");
+    btn.setAttribute("aria-label",
+      c.brand + " " + c.model + " " + formatDate(c.filedDate) + "届出");
+    var top = el("span", "top");
+    top.appendChild(el("span", "t", c.brand + " " + c.model));
+    top.appendChild(el("span", "d", c.filedDate.replace(/-/g, "/")));
+    btn.appendChild(top);
+    btn.appendChild(el("span", "m",
+      c.country + "・" + c.drivetrainTags.join("・") + "・" + c.category + "・" +
+      (c.units !== null ? c.units.toLocaleString("ja-JP") + "台" : "台数未公表")));
+    btn.appendChild(el("span", "m", "措置：" + c.remedyTags.join("／")));
+    btn.addEventListener("click", function () {
+      state.selectedSlug = c.slug;
+      render();
+      var detail = document.getElementById("detail");
+      detail.scrollTop = 0;
+      if (window.innerWidth < 1024) {
+        detail.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    li.appendChild(btn);
+    wrap.appendChild(li);
+  });
+}
+function factRow(dl, label, value) {
+  var row = el("div", "frow");
+  row.appendChild(el("dt", null, label));
+  row.appendChild(el("dd", null, value));
+  dl.appendChild(row);
+}
+function section(parent, title, body) {
+  var sec = el("div", "sec");
+  sec.appendChild(el("h3", null, title));
+  sec.appendChild(el("p", null, body));
+  parent.appendChild(sec);
+}
+function sourceLink(name, url) {
+  var a = el("a", null, name);
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noreferrer";
+  return a;
+}
+function renderDetail(c) {
+  var box = document.getElementById("detail");
+  box.textContent = "";
+  if (!c) {
+    box.appendChild(el("p", "empty",
+      "表示できる事例がありません。フィルタをクリアしてください。"));
+    return;
+  }
+  if (state.imageSlug !== c.slug) {
+    state.imageSlug = c.slug;
+    state.imageIndex = defaultFigureIndex(c.slug);
+  }
+  var article = el("article");
+  article.appendChild(el("p", "kicker",
+    c.category + "・" + c.country + "・" + c.drivetrainTags.join("・")));
+  article.appendChild(el("h2", null, c.brand + " " + c.model));
+
+  var big = el("div", "bigfacts");
+  var unitsBox = el("div");
+  unitsBox.appendChild(el("p", "lab", "対象台数"));
+  var unitsVal = el("p", "val");
+  if (c.units !== null) {
+    unitsVal.appendChild(document.createTextNode(c.units.toLocaleString("ja-JP")));
+    unitsVal.appendChild(el("span", "unit", "台"));
+  } else {
+    unitsVal.textContent = "未公表";
+  }
+  unitsBox.appendChild(unitsVal);
+  unitsBox.appendChild(el("p", "note", c.unitsNote));
+  big.appendChild(unitsBox);
+  var dateBox = el("div");
+  dateBox.appendChild(el("p", "lab", "リコール届出日・発表日"));
+  dateBox.appendChild(el("p", "val", formatDate(c.filedDate)));
+  dateBox.appendChild(el("p", "note", c.authority));
+  big.appendChild(dateBox);
+  article.appendChild(big);
+
+  var gallery = el("div", "gallery");
+  gallery.appendChild(el("h3", null, "公式画像・図"));
+  var figures = IMAGES[c.slug] || [];
+  if (state.imageIndex >= figures.length) state.imageIndex = 0;
+  var current = figures[state.imageIndex] || null;
+  if (current) {
+    var fig = el("figure");
+    var imgBox = el("div", "imgbox");
+    var img = el("img");
+    img.src = IMGDATA[current.src];
+    img.alt = current.alt;
+    imgBox.appendChild(img);
+    fig.appendChild(imgBox);
+    var cap = el("figcaption");
+    cap.appendChild(el("span", "kind", current.kind));
+    cap.appendChild(document.createTextNode("　" + current.caption));
+    cap.appendChild(el("br"));
+    cap.appendChild(document.createTextNode("出典："));
+    cap.appendChild(sourceLink(current.sourceName, current.sourceUrl));
+    fig.appendChild(cap);
+    if (figures.length > 1) {
+      var thumbs = el("div", "thumbs");
+      thumbs.setAttribute("role", "group");
+      thumbs.setAttribute("aria-label", "画像切替");
+      figures.forEach(function (f, i) {
+        var b = el("button", i === state.imageIndex ? "active" : "");
+        b.type = "button";
+        b.setAttribute("aria-pressed", i === state.imageIndex ? "true" : "false");
+        b.setAttribute("aria-label", f.kind + " " + (i + 1) + "枚目を表示");
+        var t = el("img");
+        t.src = IMGDATA[f.src];
+        t.alt = "";
+        t.loading = "lazy";
+        b.appendChild(t);
+        b.appendChild(document.createTextNode(f.kind));
+        b.addEventListener("click", function () {
+          state.imageIndex = i;
+          render();
+        });
+        thumbs.appendChild(b);
+      });
+      fig.appendChild(thumbs);
+    }
+    gallery.appendChild(fig);
+  } else {
+    gallery.appendChild(el("p", "nofig", "公式図なし。"));
+  }
+  var figNotes = FIGURE_NOTES[c.slug] || [];
+  if (figNotes.length > 0) {
+    var notesUl = el("ul", "fig-notes");
+    figNotes.forEach(function (note) { notesUl.appendChild(el("li", null, note)); });
+    gallery.appendChild(notesUl);
+  }
+  article.appendChild(gallery);
+
+  var dl = el("dl", "facts");
+  factRow(dl, "ブランド・車種", c.brand + " " + c.model);
+  factRow(dl, "年式", c.modelYears);
+  factRow(dl, "生産期間", c.productionPeriod);
+  factRow(dl, "駆動方式", c.drivetrainTags.join("・"));
+  factRow(dl, "電池容量", c.batteryCapacity);
+  factRow(dl, "電池メーカー", c.cellMaker);
+  factRow(dl, "セル形式", c.cellFormat);
+  factRow(dl, "措置の種類", c.remedyTags.join("／"));
+  article.appendChild(dl);
+
+  section(article, "不具合の内容（公式発表の要約）", c.defect);
+  section(article, "想定されるリスク（公式記載の範囲）", c.risk);
+  section(article, "改善措置", c.remedyDetail);
+  section(article, "実施状況", c.remedyStatus);
+  section(article, "発火・発煙事例との関連（公式言及分）", c.fireRelation);
+
+  var sources = el("div", "sources");
+  sources.appendChild(el("h3", null, "出典"));
+  var ul = el("ul");
+  var li1 = el("li");
+  li1.appendChild(sourceLink(c.sourceName, c.sourceUrl));
+  ul.appendChild(li1);
+  if (c.source2Name && c.source2Url) {
+    var li2 = el("li");
+    li2.appendChild(sourceLink(c.source2Name, c.source2Url));
+    ul.appendChild(li2);
+  }
+  var seen = {};
+  seen[c.sourceUrl] = true;
+  if (c.source2Url) seen[c.source2Url] = true;
+  figures.forEach(function (f) {
+    if (seen[f.sourceUrl]) return;
+    seen[f.sourceUrl] = true;
+    var li = el("li");
+    li.appendChild(sourceLink(f.sourceName + "（画像出典）", f.sourceUrl));
+    ul.appendChild(li);
+  });
+  sources.appendChild(ul);
+  article.appendChild(sources);
+
+  box.appendChild(article);
+}
+function render() {
+  var list = filteredCases();
+  var selected = null;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].slug === state.selectedSlug) { selected = list[i]; break; }
+  }
+  if (!selected) selected = list[0] || null;
+  renderList(list, selected);
+  renderDetail(selected);
+}
+FILTER_KEYS.forEach(fillSelect);
+document.getElementById("clearBtn").addEventListener("click", function () {
+  FILTER_KEYS.forEach(function (key) {
+    state[key] = "";
+    document.getElementById("filter-" + key).value = "";
+  });
+  render();
+});
+render();
+</script>
+</body>
+</html>
